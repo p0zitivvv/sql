@@ -416,6 +416,7 @@ function runQuery() {
             document.getElementById('feedback-icon').innerHTML = '<i data-lucide="check-circle"></i>';
             document.getElementById('lesson-progress').style.width = '100%';
             aiMentor.classList.add('hidden');
+            document.getElementById('btn-continue').classList.remove('hidden');
         } else {
             footer.className = 'lesson-footer error';
             document.getElementById('feedback-title').innerText = "Пока не совсем точно";
@@ -426,6 +427,7 @@ function runQuery() {
             mentorTxt.innerText = "Подсказка: " + currentLesson.hint;
             document.querySelector('.practice-panel').classList.add('shake');
             setTimeout(() => document.querySelector('.practice-panel').classList.remove('shake'), 400);
+            document.getElementById('btn-continue').classList.add('hidden');
         }
     } catch (err) {
         resContainer.innerHTML = `< div style = "color:var(--error); font-family:var(--font-code); padding:10px;" > Ошибка: ${err.message}</div > `;
@@ -437,6 +439,7 @@ function runQuery() {
 
         aiMentor.classList.remove('hidden');
         mentorTxt.innerText = "Похоже у вас синтаксическая ошибка! Проверьте правильность написания.";
+        document.getElementById('btn-continue').classList.add('hidden');
     }
     lucide.createIcons();
 }
